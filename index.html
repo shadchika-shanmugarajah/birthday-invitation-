@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhushahini's Birthday — Operation Cake Attack!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --neon-pink: #ff6b9d;
+  --neon-purple: #c471f5;
+  --pastel-yellow: #ffe66d;
+  --pastel-blue: #a8e6cf;
+  --pastel-peach: #ffb7b2;
+  --pastel-lavender: #e2b0ff;
+  --deep-purple: #2d1b69;
+  --warm-coral: #ff6b6b;
+  --sunset-orange: #f7797d;
+  --sunset-pink: #FBD786;
+  --sunset-gold: #C6FFDD;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  background: #0a0015;
+  color: #fff;
+}
+
+/* ── Confetti Canvas ── */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Sparkle Layer ── */
+.sparkle-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  animation: sparkle-float 3s ease-in-out infinite;
+  box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes sparkle-float {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+  50% { opacity: 1; transform: translateY(-30px) scale(1); }
+}
+
+/* ── Hero Section ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(247,121,125,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 50%, rgba(196,113,245,0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(255,107,157,0.2) 0%, transparent 50%),
+    linear-gradient(180deg, #1a0533 0%, #2d1b69 30%, #4a2c8a 50%, #c0392b 70%, #e67e22 85%, #f39c12 95%, #f1c40f 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 100, 180, 0.15) 50%, rgba(0, 150, 200, 0.25) 100%);
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.emoji-top {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  animation: bounce-slow 2s ease-in-out infinite;
+  display: block;
+}
+
+.hero-subtitle {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  color: var(--pastel-yellow);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: slideUp 0.8s ease-out 0.3s forwards;
+}
+
+.hero-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+  background: linear-gradient(135deg, #fff 0%, var(--pastel-yellow) 30%, var(--neon-pink) 70%, var(--neon-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  animation: slideUp 0.8s ease-out 0.5s forwards;
+  filter: drop-shadow(0 0 30px rgba(255, 107, 157, 0.4));
+}
+
+.hero-tagline {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.2rem, 4vw, 2.2rem);
+  font-weight: 600;
+  color: var(--pastel-yellow);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: slideUp 0.8s ease-out 0.7s forwards;
+  text-shadow: 0 0 20px rgba(255, 230, 109, 0.5);
+}
+
+.hero-name {
+  font-family: 'Sacramento', cursive;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  background: linear-gradient(135deg, #fff, var(--pastel-peach));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: slideUp 0.8s ease-out 0.9s forwards;
+}
+
+.hero-age {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 2px;
+  opacity: 0;
+  animation: slideUp 0.8s ease-out 1.1s forwards;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  animation: float-bounce 2s ease-in-out infinite;
+  cursor: pointer;
+}
+
+.scroll-indicator span {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-right: 3px solid var(--pastel-yellow);
+  border-bottom: 3px solid var(--pastel-yellow);
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+
+/* ── Floating Emojis (Hero BG) ── */
+.floating-emoji {
+  position: absolute;
+  font-size: 2rem;
+  animation: float-around 6s ease-in-out infinite;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+@keyframes float-around {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(10deg); }
+  75% { transform: translateY(15px) rotate(-10deg); }
+}
+
+/* ── Cake SVG Section ── */
+.cake-section {
+  position: relative;
+  padding: 4rem 1.5rem 2rem;
+  background: linear-gradient(180deg, #0a0015 0%, #1a0533 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cake-wrapper {
+  text-align: center;
+}
+
+.cake-svg {
+  width: clamp(180px, 40vw, 280px);
+  filter: drop-shadow(0 0 40px rgba(255, 107, 157, 0.4));
+  animation: cake-bounce 3s ease-in-out infinite;
+}
+
+@keyframes cake-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.cake-text {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  color: var(--pastel-yellow);
+  margin-top: 1rem;
+  letter-spacing: 2px;
+}
+
+/* ── Details Section ── */
+.details-section {
+  position: relative;
+  padding: 4rem 1.5rem;
+  background: linear-gradient(180deg, #1a0533, #12002a);
+}
+
+.section-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  text-align: center;
+  margin-bottom: 2.5rem;
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple), var(--pastel-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.detail-card {
+  background: linear-gradient(135deg, rgba(196,113,245,0.15), rgba(255,107,157,0.1));
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 1.5rem 1.8rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.detail-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  transition: left 0.6s ease;
+}
+
+.detail-card:hover::before {
+  left: 100%;
+}
+
+.detail-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: rgba(255, 107, 157, 0.4);
+  box-shadow: 0 15px 40px rgba(196, 113, 245, 0.2), 0 0 20px rgba(255, 107, 157, 0.1);
+}
+
+.detail-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.detail-label {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--neon-pink);
+  margin-bottom: 0.3rem;
+}
+
+.detail-value {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ── Music Toggle Button ── */
+.music-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, rgba(196,113,245,0.4), rgba(255,107,157,0.3));
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(196, 113, 245, 0.3);
+}
+
+.music-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 30px rgba(255, 107, 157, 0.4);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.music-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+}
+
+.music-btn.playing {
+  animation: music-pulse 1.5s ease-in-out infinite;
+  border-color: var(--pastel-yellow);
+}
+
+@keyframes music-pulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(196,113,245,0.3); }
+  50% { box-shadow: 0 4px 30px rgba(255,230,109,0.5), 0 0 15px rgba(255,107,157,0.3); }
+}
+
+.music-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+}
+
+.music-bars span {
+  display: block;
+  width: 3px;
+  background: #fff;
+  border-radius: 2px;
+  transition: height 0.2s ease;
+}
+
+.music-btn.playing .music-bars span:nth-child(1) { animation: bar-bounce 0.6s ease-in-out infinite 0s; }
+.music-btn.playing .music-bars span:nth-child(2) { animation: bar-bounce 0.6s ease-in-out infinite 0.15s; }
+.music-btn.playing .music-bars span:nth-child(3) { animation: bar-bounce 0.6s ease-in-out infinite 0.3s; }
+.music-btn.playing .music-bars span:nth-child(4) { animation: bar-bounce 0.6s ease-in-out infinite 0.45s; }
+
+.music-btn:not(.playing) .music-bars span {
+  height: 4px !important;
+}
+
+@keyframes bar-bounce {
+  0%, 100% { height: 6px; }
+  50% { height: 18px; }
+}
+
+.detail-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  border: 1px solid rgba(255, 107, 157, 0.25);
+  background: linear-gradient(135deg, rgba(255,107,157,0.18), rgba(196,113,245,0.12));
+}
+
+.detail-card-link:hover {
+  border-color: rgba(255, 107, 157, 0.6);
+  box-shadow: 0 15px 40px rgba(255, 107, 157, 0.25), 0 0 25px rgba(255, 107, 157, 0.15);
+}
+
+.detail-map-hint {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.75rem;
+  color: var(--pastel-yellow);
+  margin-top: 0.4rem;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.detail-card-link:hover .detail-map-hint {
+  opacity: 1;
+}
+
+/* ── Fun Notes Section ── */
+.notes-section {
+  position: relative;
+  padding: 4rem 1.5rem;
+  background: linear-gradient(180deg, #12002a, #1a0533);
+  text-align: center;
+}
+
+.notes-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  margin-bottom: 2rem;
+  color: var(--pastel-yellow);
+}
+
+.note-bubble {
+  background: linear-gradient(135deg, rgba(255,107,157,0.2), rgba(196,113,245,0.15));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 1.5rem 2rem;
+  margin: 0 auto 1.2rem;
+  max-width: 480px;
+  position: relative;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.note-bubble:hover {
+  transform: scale(1.03);
+  border-color: rgba(255,230,109,0.3);
+  box-shadow: 0 10px 30px rgba(255,107,157,0.15);
+}
+
+.note-emoji {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.note-text {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  color: rgba(255,255,255,0.9);
+  line-height: 1.6;
+}
+
+.note-text em {
+  color: var(--pastel-yellow);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ── RSVP Section ── */
+.rsvp-section {
+  position: relative;
+  padding: 4rem 1.5rem 5rem;
+  background: linear-gradient(180deg, #1a0533, #0a0015);
+  text-align: center;
+}
+
+.rsvp-heading {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.rsvp-sub {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 2rem;
+}
+
+.rsvp-btn {
+  display: inline-block;
+  padding: 1rem 3rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-weight: 700;
+  color: #1a0533;
+  background: linear-gradient(135deg, var(--pastel-yellow), var(--neon-pink));
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  animation: rsvp-pulse 2s ease-in-out infinite;
+  box-shadow: 0 8px 30px rgba(255, 107, 157, 0.4), 0 0 60px rgba(255, 230, 109, 0.2);
+}
+
+.rsvp-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 50px rgba(255, 107, 157, 0.5), 0 0 80px rgba(255, 230, 109, 0.3);
+}
+
+.rsvp-btn:active {
+  transform: scale(0.97);
+}
+
+.rsvp-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: rotate(45deg);
+  animation: btn-shine 3s ease-in-out infinite;
+}
+
+@keyframes btn-shine {
+  0%, 100% { transform: translateX(-100%) rotate(45deg); }
+  50% { transform: translateX(100%) rotate(45deg); }
+}
+
+@keyframes rsvp-pulse {
+  0%, 100% { box-shadow: 0 8px 30px rgba(255,107,157,0.4), 0 0 60px rgba(255,230,109,0.2); }
+  50% { box-shadow: 0 8px 40px rgba(255,107,157,0.6), 0 0 80px rgba(255,230,109,0.4); }
+}
+
+/* ── RSVP Modal ── */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 0, 21, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background: linear-gradient(135deg, #1e0a3c, #2d1b69);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 28px;
+  padding: 2.5rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  transform: scale(0.8);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 25px 80px rgba(196, 113, 245, 0.3);
+}
+
+.modal-overlay.active .modal {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.modal h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--neon-pink), var(--pastel-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.modal p {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+  animation: bounce-slow 1.5s ease-in-out infinite;
+}
+
+.modal-close {
+  display: inline-block;
+  padding: 0.7rem 2rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a0533;
+  background: linear-gradient(135deg, var(--pastel-yellow), var(--neon-pink));
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+}
+
+/* ── Footer ── */
+.footer {
+  padding: 3rem 1.5rem;
+  background: #0a0015;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-invited {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.footer-names {
+  font-family: 'Sacramento', cursive;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1.5rem;
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.social-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(196,113,245,0.2), rgba(255,107,157,0.15));
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px) scale(1.1);
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+  box-shadow: 0 8px 25px rgba(196, 113, 245, 0.3);
+}
+
+.social-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+.footer-love {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ── Animations ── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-12px); }
+}
+
+/* ── Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Balloon Decorations ── */
+.balloon {
+  position: absolute;
+  font-size: 2.5rem;
+  animation: balloon-rise 8s ease-in-out infinite;
+  opacity: 0.6;
+  z-index: 1;
+}
+
+@keyframes balloon-rise {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-30px) rotate(5deg); }
+}
+
+/* ── Responsive ── */
+@media (min-width: 768px) {
+  .details-grid {
+    grid-template-columns: 1fr 1fr;
+    max-width: 700px;
+  }
+
+  .detail-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 340px;
+    justify-self: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .details-grid {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 900px;
+  }
+
+  .detail-card:last-child {
+    grid-column: auto;
+    max-width: none;
+  }
+}
+
+/* ── Glow Ring Deco ── */
+.glow-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(196, 113, 245, 0.15);
+  animation: ring-pulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.1); opacity: 0.6; }
+}
+
+/* ── Wave Divider ── */
+.wave-divider {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  margin-top: -2px;
+}
+
+.wave-divider svg {
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+</style>
+</head>
+<body>
+
+<!-- Confetti Canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Sparkle Layer -->
+<div class="sparkle-container" id="sparkles"></div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="hero">
+  <!-- Floating emojis -->
+  <div class="floating-emoji" style="top:10%;left:8%;animation-delay:0s;font-size:2rem;">🎈</div>
+  <div class="floating-emoji" style="top:15%;right:10%;animation-delay:1s;font-size:1.8rem;">🎉</div>
+  <div class="floating-emoji" style="top:60%;left:5%;animation-delay:2s;font-size:2.2rem;">🎀</div>
+  <div class="floating-emoji" style="top:70%;right:8%;animation-delay:0.5s;font-size:1.6rem;">✨</div>
+  <div class="floating-emoji" style="top:30%;left:15%;animation-delay:1.5s;font-size:1.4rem;">🎂</div>
+  <div class="floating-emoji" style="top:45%;right:15%;animation-delay:2.5s;font-size:1.8rem;">🥳</div>
+  <div class="floating-emoji" style="bottom:15%;left:20%;animation-delay:3s;font-size:2rem;">🎊</div>
+  <div class="floating-emoji" style="bottom:20%;right:20%;animation-delay:1.8s;font-size:1.5rem;">💖</div>
+
+  <!-- Balloons -->
+  <div class="balloon" style="top:20%;left:3%;animation-delay:0s;">🎈</div>
+  <div class="balloon" style="top:25%;right:5%;animation-delay:2s;">🎈</div>
+
+  <!-- Glow rings -->
+  <div class="glow-ring" style="width:300px;height:300px;top:-80px;right:-80px;"></div>
+  <div class="glow-ring" style="width:200px;height:200px;bottom:10%;left:-60px;animation-delay:2s;"></div>
+
+  <div class="hero-content">
+    <span class="emoji-top">🎂</span>
+    <p class="hero-subtitle">You're Invited To</p>
+    <h1 class="hero-title">MISSION BIRTHDAY</h1>
+    <p class="hero-tagline">— OPERATION CAKE ATTACK! —</p>
+    <p class="hero-name">Madhushahini</p>
+    <p class="hero-age">✦ Turns Fabulous ✦</p>
+  </div>
+
+  <a href="#details" class="scroll-indicator" aria-label="Scroll down">
+    <span></span>
+  </a>
+</section>
+
+<!-- ═══════════ CAKE ═══════════ -->
+<section class="cake-section">
+  <div class="cake-wrapper reveal">
+    <svg class="cake-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Candle flames -->
+      <ellipse cx="72" cy="38" rx="5" ry="8" fill="#FFE66D" opacity="0.9">
+        <animate attributeName="ry" values="8;10;8" dur="0.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.9;1;0.9" dur="0.8s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="100" cy="32" rx="6" ry="10" fill="#FFE66D" opacity="0.9">
+        <animate attributeName="ry" values="10;12;10" dur="1s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="128" cy="38" rx="5" ry="8" fill="#FFE66D" opacity="0.9">
+        <animate attributeName="ry" values="8;10;8" dur="0.9s" repeatCount="indefinite"/>
+      </ellipse>
+      <!-- Flame glow -->
+      <ellipse cx="100" cy="34" rx="12" ry="14" fill="url(#flame-glow)" opacity="0.4">
+        <animate attributeName="opacity" values="0.3;0.5;0.3" dur="1s" repeatCount="indefinite"/>
+      </ellipse>
+      <!-- Candles -->
+      <rect x="69" y="45" width="6" height="28" rx="3" fill="#FF6B9D"/>
+      <rect x="97" y="40" width="6" height="33" rx="3" fill="#C471F5"/>
+      <rect x="125" y="45" width="6" height="28" rx="3" fill="#A8E6CF"/>
+      <!-- Top tier -->
+      <rect x="55" y="73" width="90" height="35" rx="8" fill="url(#cake-top)"/>
+      <!-- Frosting drip top -->
+      <path d="M55 80 Q60 90 65 80 Q70 92 80 80 Q88 94 95 80 Q103 92 110 80 Q118 90 125 80 Q132 92 140 80 Q145 88 145 80" fill="none" stroke="#fff" stroke-width="4" opacity="0.6"/>
+      <!-- Middle tier -->
+      <rect x="40" y="108" width="120" height="38" rx="8" fill="url(#cake-mid)"/>
+      <!-- Frosting drip mid -->
+      <path d="M40 115 Q48 128 55 115 Q63 130 70 115 Q78 128 85 115 Q93 130 100 115 Q108 128 115 115 Q123 130 130 115 Q138 128 145 115 Q152 128 160 115" fill="none" stroke="#fff" stroke-width="4" opacity="0.6"/>
+      <!-- Sprinkles -->
+      <circle cx="65" cy="120" r="2" fill="#FFE66D"/>
+      <circle cx="80" cy="130" r="2" fill="#FF6B9D"/>
+      <circle cx="95" cy="118" r="2" fill="#A8E6CF"/>
+      <circle cx="110" cy="128" r="2" fill="#FFB7B2"/>
+      <circle cx="125" cy="122" r="2" fill="#C471F5"/>
+      <circle cx="140" cy="132" r="2" fill="#FFE66D"/>
+      <circle cx="75" cy="88" r="1.5" fill="#FFE66D"/>
+      <circle cx="95" cy="94" r="1.5" fill="#A8E6CF"/>
+      <circle cx="115" cy="86" r="1.5" fill="#FFB7B2"/>
+      <circle cx="130" cy="96" r="1.5" fill="#FF6B9D"/>
+      <!-- Bottom tier -->
+      <rect x="30" y="146" width="140" height="40" rx="10" fill="url(#cake-bot)"/>
+      <!-- Frosting drip bottom -->
+      <path d="M30 153 Q38 167 48 153 Q56 167 65 153 Q73 170 83 153 Q91 167 100 153 Q108 167 118 153 Q126 170 135 153 Q143 167 152 153 Q160 167 170 153" fill="none" stroke="#fff" stroke-width="4" opacity="0.5"/>
+      <circle cx="50" cy="160" r="2.5" fill="#FFE66D"/>
+      <circle cx="70" cy="170" r="2.5" fill="#A8E6CF"/>
+      <circle cx="90" cy="158" r="2.5" fill="#FF6B9D"/>
+      <circle cx="110" cy="172" r="2.5" fill="#C471F5"/>
+      <circle cx="130" cy="162" r="2.5" fill="#FFB7B2"/>
+      <circle cx="150" cy="168" r="2.5" fill="#FFE66D"/>
+      <!-- Plate -->
+      <ellipse cx="100" cy="188" rx="85" ry="8" fill="rgba(255,255,255,0.1)"/>
+      <!-- Gradients -->
+      <defs>
+        <radialGradient id="flame-glow">
+          <stop offset="0%" stop-color="#FFE66D"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <linearGradient id="cake-top" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF6B9D"/>
+          <stop offset="100%" stop-color="#C471F5"/>
+        </linearGradient>
+        <linearGradient id="cake-mid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C471F5"/>
+          <stop offset="100%" stop-color="#A8E6CF"/>
+        </linearGradient>
+        <linearGradient id="cake-bot" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFB7B2"/>
+          <stop offset="100%" stop-color="#FFE66D"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <p class="cake-text">✨ LET'S PARTY ✨</p>
+  </div>
+</section>
+
+<!-- ═══════════ DETAILS ═══════════ -->
+<section class="details-section" id="details">
+  <h2 class="section-title reveal">✦ The Deets ✦</h2>
+  <div class="details-grid">
+    <div class="detail-card reveal">
+      <span class="detail-icon">📅</span>
+      <p class="detail-label">Date</p>
+      <p class="detail-value">01 . 03 . 2000</p>
+    </div>
+    <a href="https://www.google.com/maps/search/Soul+Beach+Dehiwala+Colombo" target="_blank" rel="noopener" class="detail-card reveal detail-card-link">
+      <span class="detail-icon">📍</span>
+      <p class="detail-label">Venue</p>
+      <p class="detail-value">Soul Beach, Dehiwala</p>
+      <p class="detail-map-hint">Tap to open map 🗺️</p>
+    </a>
+    <div class="detail-card reveal">
+      <span class="detail-icon">🕡</span>
+      <p class="detail-label">Time</p>
+      <p class="detail-value">6:30 PM – 8:30 PM</p>
+    </div>
+    <div class="detail-card reveal">
+      <span class="detail-icon">🎂</span>
+      <p class="detail-label">Celebration</p>
+      <p class="detail-value">Madhushahini's Birthday</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FUN NOTES ═══════════ -->
+<section class="notes-section">
+  <h2 class="notes-title reveal">⚠️ Important Warnings ⚠️</h2>
+
+  <div class="note-bubble reveal">
+    <span class="note-emoji">🍰</span>
+    <p class="note-text">"Late-aa vandha <em>cake irukka chance kammi</em>…"</p>
+  </div>
+
+  <div class="note-bubble reveal">
+    <span class="note-emoji">📸</span>
+    <p class="note-text">"Early-aa vandha <em>photo edukka chance adhigam!</em>"</p>
+  </div>
+
+  <div class="note-bubble reveal">
+    <span class="note-emoji">🎁</span>
+    <p class="note-text">"Gifts are not expected… <em>bring love, that's mandatory!</em> 💖"</p>
+  </div>
+</section>
+
+<!-- ═══════════ RSVP ═══════════ -->
+<section class="rsvp-section" id="rsvp">
+  <div class="reveal">
+    <h2 class="rsvp-heading">Are You In? 🤩</h2>
+    <p class="rsvp-sub">Tap below and lock in your spot!</p>
+    <button class="rsvp-btn" id="rsvp-btn">🎉 I'M COMING! 🎉</button>
+  </div>
+</section>
+
+<!-- ═══════════ RSVP MODAL ═══════════ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <span class="modal-emoji">🥳</span>
+    <h3>YAAAY! You're In!</h3>
+    <p>Get ready for an epic time! Don't forget — <strong>Soul Beach, 6:30 PM sharp!</strong><br> See you there! 💖✨</p>
+    <button class="modal-close" id="modal-close">Got It! 🎂</button>
+  </div>
+</div>
+
+<!-- ═══════════ MUSIC ═══════════ -->
+<audio id="bg-music" loop preload="auto">
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="music-btn" aria-label="Toggle music">
+  <div class="music-bars">
+    <span style="height:8px;"></span>
+    <span style="height:14px;"></span>
+    <span style="height:10px;"></span>
+    <span style="height:16px;"></span>
+  </div>
+</button>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <p class="footer-invited">Invited By</p>
+  <p class="footer-names">Shadchu & Wasri</p>
+
+  <div class="social-icons">
+    <a href="https://www.instagram.com/bashas_update?igsh=dnRxem8xZXAyeWc3&utm_source=qr" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@shadchu2?_t=ZS-8xVAFYADuID&_r=1" target="_blank" rel="noopener" class="social-icon" aria-label="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.75a8.18 8.18 0 004.77 1.52V6.82a4.84 4.84 0 01-1-.13z"/></svg>
+    </a>
+    <a href="https://wa.me/94766572148" target="_blank" rel="noopener" class="social-icon" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+  </div>
+
+  <p class="footer-love">Made with 💖 for the birthday queen</p>
+</footer>
+
+<script>
+// ── Confetti System ──
+(function() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  const colors = ['#FF6B9D', '#C471F5', '#FFE66D', '#A8E6CF', '#FFB7B2', '#E2B0FF', '#FF6B6B', '#fff'];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor(burst) {
+      this.x = Math.random() * canvas.width;
+      this.y = burst ? Math.random() * canvas.height * 0.5 : -10;
+      this.size = Math.random() * 8 + 3;
+      this.speedY = Math.random() * 2 + 0.5;
+      this.speedX = (Math.random() - 0.5) * 2;
+      this.color = colors[Math.floor(Math.random() * colors.length)];
+      this.rotation = Math.random() * 360;
+      this.rotationSpeed = (Math.random() - 0.5) * 8;
+      this.opacity = 1;
+      this.shape = Math.random() > 0.5 ? 'rect' : 'circle';
+      this.life = burst ? 200 + Math.random() * 100 : 600;
+      this.maxLife = this.life;
+    }
+
+    update() {
+      this.y += this.speedY;
+      this.x += this.speedX;
+      this.rotation += this.rotationSpeed;
+      this.speedX += (Math.random() - 0.5) * 0.1;
+      this.life--;
+      this.opacity = Math.max(0, this.life / this.maxLife);
+    }
+
+    draw() {
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate((this.rotation * Math.PI) / 180);
+      ctx.globalAlpha = this.opacity;
+      ctx.fillStyle = this.color;
+      if (this.shape === 'rect') {
+        ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 0.6);
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  function burst(count) {
+    for (let i = 0; i < count; i++) {
+      particles.push(new Particle(true));
+    }
+  }
+
+  function addDrip() {
+    if (particles.length < 40) {
+      particles.push(new Particle(false));
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, i) => {
+      p.update();
+      p.draw();
+      if (p.life <= 0 || p.y > canvas.height + 20) {
+        particles.splice(i, 1);
+      }
+    });
+    requestAnimationFrame(animate);
+  }
+
+  burst(80);
+  animate();
+  setInterval(addDrip, 300);
+})();
+
+// ── Sparkle Generator ──
+(function() {
+  const container = document.getElementById('sparkles');
+  function createSparkle() {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * 100 + '%';
+    sparkle.style.top = Math.random() * 100 + '%';
+    sparkle.style.animationDelay = Math.random() * 3 + 's';
+    sparkle.style.animationDuration = (2 + Math.random() * 3) + 's';
+    container.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 6000);
+  }
+  setInterval(createSparkle, 400);
+  for (let i = 0; i < 20; i++) createSparkle();
+})();
+
+// ── Scroll Reveal ──
+(function() {
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 120);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(el => observer.observe(el));
+})();
+
+// ── RSVP Modal ──
+(function() {
+  const btn = document.getElementById('rsvp-btn');
+  const modal = document.getElementById('modal');
+  const closeBtn = document.getElementById('modal-close');
+
+  btn.addEventListener('click', () => {
+    modal.classList.add('active');
+    burstConfetti();
+  });
+
+  closeBtn.addEventListener('click', () => {
+    modal.classList.remove('active');
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('active');
+  });
+
+  function burstConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    const colors = ['#FF6B9D', '#C471F5', '#FFE66D', '#A8E6CF', '#FFB7B2'];
+    for (let i = 0; i < 60; i++) {
+      const x = canvas.width / 2 + (Math.random() - 0.5) * 300;
+      const y = canvas.height / 2 + (Math.random() - 0.5) * 200;
+      const size = Math.random() * 10 + 4;
+      ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+      ctx.globalAlpha = 0.8;
+      ctx.fillRect(x, y, size, size * 0.6);
+    }
+    ctx.globalAlpha = 1;
+  }
+})();
+
+// ── Background Music ──
+(function() {
+  const audio = document.getElementById('bg-music');
+  const btn = document.getElementById('music-btn');
+  let musicStarted = false;
+
+  function playMusic() {
+    audio.play().then(() => {
+      musicStarted = true;
+      btn.classList.add('playing');
+    }).catch(() => {});
+  }
+
+  function toggleMusic() {
+    if (audio.paused) {
+      playMusic();
+    } else {
+      audio.pause();
+      btn.classList.remove('playing');
+    }
+  }
+
+  btn.addEventListener('click', toggleMusic);
+
+  function tryAutoplay() {
+    if (musicStarted) return;
+    playMusic();
+    if (musicStarted) {
+      document.removeEventListener('click', tryAutoplay);
+      document.removeEventListener('touchstart', tryAutoplay);
+      document.removeEventListener('scroll', tryAutoplay);
+    }
+  }
+
+  audio.play().then(() => {
+    musicStarted = true;
+    btn.classList.add('playing');
+  }).catch(() => {
+    document.addEventListener('click', tryAutoplay, { once: false });
+    document.addEventListener('touchstart', tryAutoplay, { once: false });
+    document.addEventListener('scroll', tryAutoplay, { once: true });
+  });
+})();
+
+// ── Smooth scroll for anchor links ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
